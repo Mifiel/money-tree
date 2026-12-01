@@ -31,5 +31,4 @@ Gem::Specification.new do |spec|
   spec.add_dependency "openssl", "~> 3.1"
   spec.add_dependency "bech32", "~> 1.3"
   spec.add_dependency "base64", ">= 0.2"
-  spec.add_dependency "digest", ">= 3.0"
 end
