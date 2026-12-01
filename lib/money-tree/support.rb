@@ -55,7 +55,7 @@ module MoneyTree
     def to_serialized_bech32(human_readable_part, hex)
       segwit_addr = Bech32::SegwitAddr.new
       segwit_addr.hrp = human_readable_part
-      segwit_addr.script_pubkey = "0000" + hex
+      segwit_addr.script_pubkey = "0014" + hex
       segwit_addr.addr
     end
 
