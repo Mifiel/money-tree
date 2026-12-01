@@ -1,6 +1,7 @@
 require "base64"
 require "bech32"
 require "openssl"
+require "money-tree/ripemd160_digest"
 
 module MoneyTree
   module Support
@@ -69,7 +70,11 @@ module MoneyTree
 
     def digestify(digest_type, source, opts = {})
       source = [source].pack("H*") unless opts[:ascii]
-      bytes_to_hex Digest.digest(digest_type, source)
+      if digest_type == "RIPEMD160"
+        bytes_to_hex Ripemd160Digest.digest(source)
+      else
+        bytes_to_hex Digest.digest(digest_type, source)
+      end
     end
 
     def sha256(source, opts = {})
@@ -140,7 +145,7 @@ module MoneyTree
     end
 
     def custom_hash_160(value)
-      [OpenSSL::Digest::RIPEMD160.hexdigest(Digest::SHA256.digest(value))].pack("H*")
+      Ripemd160Digest.digest(Digest::SHA256.digest(value))
     end
 
     def convert_p2wpkh_p2sh(key_hex, prefix)
