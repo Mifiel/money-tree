@@ -28,3 +28,5 @@ jobs:
     - name: Run Tests
       run: |
         bundle exec rspec
+      env:
+        OPENSSL_CONF: ${{ github.workspace }}/ci/openssl-ci.cnf
