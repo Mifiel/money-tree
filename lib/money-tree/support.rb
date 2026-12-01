@@ -2,11 +2,6 @@ require "base64"
 require "bech32"
 require "openssl"
 
-begin
-  OpenSSL::Provider.load("legacy")
-rescue OpenSSL::OpenSSLError
-end
-
 module MoneyTree
   module Support
     include OpenSSL
@@ -145,7 +140,7 @@ module MoneyTree
     end
 
     def custom_hash_160(value)
-      OpenSSL::Digest.digest("RIPEMD160", Digest::SHA256.digest(value))
+      [OpenSSL::Digest::RIPEMD160.hexdigest(Digest::SHA256.digest(value))].pack("H*")
     end
 
     def convert_p2wpkh_p2sh(key_hex, prefix)

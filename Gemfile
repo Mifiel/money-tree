@@ -1,7 +1,7 @@
 source "https://rubygems.org"
 
 group :test, :development do
-  gem "bundler", ">= 2.2"
+  gem "bundler", "~> 2.2"
   gem "pry", "~> 0.14"
   gem "rake", "~> 13.0"
   gem "rdoc", "~> 6.5"
