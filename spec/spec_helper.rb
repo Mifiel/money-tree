@@ -5,6 +5,10 @@ $LOAD_PATH.unshift File.expand_path("../../lib", __FILE__)
 if ENV["COVERAGE"]
   require "simplecov"
   SimpleCov.start
+  if Gem::Version.new(RUBY_VERSION) < Gem::Version.new("4.0") && ENV["CODECOV_TOKEN"]
+    require "codecov"
+    SimpleCov.formatter = SimpleCov::Formatter::Codecov
+  end
 end
 
 require "money-tree"
