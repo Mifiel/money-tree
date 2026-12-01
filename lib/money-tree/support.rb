@@ -2,6 +2,8 @@ require "base64"
 require "bech32"
 require "openssl"
 
+OpenSSL::Provider.load("legacy")
+
 module MoneyTree
   module Support
     include OpenSSL
